@@ -1,1 +1,536 @@
-index.html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StitchArt | Premium Tailoring Studio</title>
+    <meta name="description"
+        content="Professional bespoke tailoring and dress stitching services for men and women. Custom designs, alterations, and perfect fit.">
+    <link rel="icon" type="image/png" href="assets/images/logo1.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ===== HERO ===== */
+        .hero-home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(10,10,10,0.7), rgba(10,10,10,0.5)),
+                        url('assets/images/hero_bg.png') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding-top: var(--nav-height);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-home {
+                height: 80vh;
+                max-height: 800px;
+                min-height: auto;
+            }
+        }
+        .hero-home .container { max-width: 900px; }
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: var(--space-2) var(--space-6);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: var(--space-6);
+            font-family: var(--font-body);
+        }
+        .hero-home h1 {
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: var(--space-6);
+            letter-spacing: -0.01em;
+            color: #fff;
+        }
+        .hero-home p {
+            font-size: var(--text-lg);
+            max-width: 650px;
+            margin: 0 auto var(--space-10);
+            color: rgba(255,255,255,0.85);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        .hero-ctas { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+
+        /* ===== SECTION: Services Overview ===== */
+        .sec-services { padding: var(--space-24) 0; background: var(--bg-primary); }
+        .svc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+        .svc-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+        .svc-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .svc-card:hover img { transform: scale(1.08); }
+        .svc-card-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            display: flex; flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--space-8);
+            color: #fff;
+        }
+        .svc-card-overlay h3 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
+        .svc-card-overlay p { font-size: var(--text-sm); color: rgba(255,255,255,0.75); }
+
+        /* ===== SECTION: Why Choose Us ===== */
+        .sec-why {
+            padding: var(--space-24) 0;
+            background: var(--color-secondary);
+            color: #fff;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: var(--text-5xl);
+            color: var(--color-primary);
+            font-family: var(--font-heading);
+            margin-bottom: var(--space-2);
+        }
+        .stat-item p { color: rgba(255,255,255,0.7); font-size: var(--text-sm); }
+
+        /* ===== SECTION: Fabric Gallery ===== */
+        .sec-fabrics { padding: var(--space-24) 0; background: var(--bg-primary); }
+        .fabric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+            margin-top: var(--space-12);
+        }
+        .fabric-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        .fabric-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .fabric-item:hover img { transform: scale(1.1); }
+        .fabric-label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: var(--space-4);
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: #fff;
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        /* ===== SECTION: Process ===== */
+        .sec-process { padding: var(--space-24) 0; background: var(--bg-secondary); }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+        .process-card {
+            text-align: center;
+            padding: var(--space-8);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: var(--transition-base);
+        }
+        .process-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+        .process-num {
+            width: 56px; height: 56px;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: var(--text-xl); font-weight: 700;
+            margin: 0 auto var(--space-6);
+            font-family: var(--font-heading);
+        }
+        .process-card h3 { margin-bottom: var(--space-3); }
+        .process-card p { color: var(--text-secondary); font-size: var(--text-sm); }
+
+        /* ===== SECTION: Testimonials ===== */
+        .sec-testimonials { padding: var(--space-24) 0; background: var(--bg-primary); }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-8);
+        }
+        .testimonial-stars { color: var(--color-primary); margin-bottom: var(--space-4); }
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            line-height: 1.7;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: var(--space-3); }
+        .testimonial-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonial-name { font-weight: 600; font-size: var(--text-sm); }
+        .testimonial-role { font-size: var(--text-xs); color: var(--text-muted); }
+
+        /* ===== SECTION: Newsletter ===== */
+        .sec-newsletter {
+            padding: var(--space-20) 0;
+            background: linear-gradient(135deg, var(--color-secondary), #2a2a2a);
+            color: #fff;
+            text-align: center;
+        }
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: var(--space-8) auto 0;
+            gap: var(--space-3);
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: var(--space-4) var(--space-6);
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+        }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .svc-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .fabric-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 500px) {
+            .stats-row { grid-template-columns: 1fr; }
+            .fabric-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" style="position: fixed; width: 100%; background: var(--bg-primary); border-bottom: 1px solid var(--border-color); z-index: 100;">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <div class="logo-img-wrapper"><img src="assets/images/logo1.png" alt="StitchArt" class="brand-logo"></div>
+                <span class="logo-wordmark">StitchArt</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="products.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-toggles-desktop">
+                    <button class="icon-btn rtl-toggle" title="Toggle RTL" style="font-weight:600; font-size:var(--text-sm); letter-spacing:0.05em; padding:0 var(--space-2);">RTL</button>
+                    <button class="icon-btn theme-toggle" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="login-btn">Login</a>
+                <button class="icon-btn hamburger" id="hamburger"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="icon-btn close-mobile-nav" id="close-mobile-nav"><i data-lucide="x"></i></button>
+        <div class="mobile-nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="home-2.html">Home 2</a>
+            <a href="products.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--border-color);">
+        <div class="mobile-actions" style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div style="display: flex; gap: var(--space-4);">
+                <button class="btn btn-secondary rtl-toggle" style="flex: 1; padding: var(--space-3);"><i data-lucide="arrow-left-right"></i> RTL</button>
+                <button class="btn btn-secondary theme-toggle" style="flex: 1; padding: var(--space-3);"><i data-lucide="sun"></i> Mode</button>
+            </div>
+            <a href="login.html" class="btn btn-primary" style="width: 100%;">Login</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero-home">
+            <div class="container">
+                <span class="hero-tag animate-on-scroll">Bespoke Tailoring Since 2010</span>
+                <h1 class="animate-on-scroll">Crafted to<br>Perfection</h1>
+                <p class="animate-on-scroll">Premium tailoring and dress stitching for men and women who demand absolute perfection in fit, fabric, and design.</p>
+                <div class="hero-ctas animate-on-scroll">
+                    <a href="products.html" class="btn btn-primary" style="padding: var(--space-4) var(--space-10);">Explore Services</a>
+                    <a href="contact.html" class="btn btn-secondary" style="border-color: #fff; color: #fff; padding: var(--space-4) var(--space-10);">Book Appointment</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 1: Services Overview ===== -->
+        <section class="sec-services">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll">Our Expertise</h2>
+                <p class="section-subtitle animate-on-scroll">Comprehensive stitching and alteration services crafted for you.</p>
+                <div class="svc-grid">
+                    <div class="svc-card animate-on-scroll">
+                        <img src="assets/images/mens_tailoring.png" alt="Men's Tailoring">
+                        <div class="svc-card-overlay">
+                            <h3>Men's Tailoring</h3>
+                            <p>Custom suits, shirts, and ethnic wear designed to your exact measurements.</p>
+                        </div>
+                    </div>
+                    <div class="svc-card animate-on-scroll">
+                        <img src="assets/images/womens_stitching.png" alt="Women's Dresses">
+                        <div class="svc-card-overlay">
+                            <h3>Women's Dresses</h3>
+                            <p>Elegant bridal wear, evening gowns, and chic casual dresses.</p>
+                        </div>
+                    </div>
+                    <div class="svc-card animate-on-scroll">
+                        <img src="assets/images/alterations.png" alt="Alterations">
+                        <div class="svc-card-overlay">
+                            <h3>Alterations & Repairs</h3>
+                            <p>Perfecting the fit of your existing wardrobe with precision.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 2: Why Choose Us ===== -->
+        <section class="sec-why">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" style="color: #fff;">Why Choose StitchArt</h2>
+                <p class="section-subtitle animate-on-scroll" style="color: rgba(255,255,255,0.6);">Numbers that speak for our commitment to excellence.</p>
+                <div class="stats-row animate-on-scroll">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Years of Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>8K+</h3>
+                        <p>Garments Crafted</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24h</h3>
+                        <p>Express Turnaround</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Customer Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 3: Fabric Gallery ===== -->
+        <section class="sec-fabrics">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll">Fabric Collection</h2>
+                <p class="section-subtitle animate-on-scroll">Hand-selected premium materials from around the world.</p>
+                <div class="fabric-grid">
+                    <div class="fabric-item animate-on-scroll">
+                        <img src="assets/images/fabric_cotton.png" alt="Cotton & Linen">
+                        <div class="fabric-label">Cotton & Linen</div>
+                    </div>
+                    <div class="fabric-item animate-on-scroll">
+                        <img src="assets/images/fabric_silk.png" alt="Silk & Satin">
+                        <div class="fabric-label">Silk & Satin</div>
+                    </div>
+                    <div class="fabric-item animate-on-scroll">
+                        <img src="assets/images/fabric_wool.png" alt="Wool & Tweed">
+                        <div class="fabric-label">Wool & Tweed</div>
+                    </div>
+                    <div class="fabric-item animate-on-scroll">
+                        <img src="assets/images/fabric_denim.png" alt="Denim & Chambray">
+                        <div class="fabric-label">Denim & Chambray</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 4: Our Process ===== -->
+        <section class="sec-process">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll">The StitchArt Process</h2>
+                <p class="section-subtitle animate-on-scroll">From concept to your wardrobe in four seamless steps.</p>
+                <div class="process-grid">
+                    <div class="process-card animate-on-scroll">
+                        <div class="process-num">01</div>
+                        <h3>Consultation</h3>
+                        <p>Discuss your vision, style preferences, and occasion with our experts.</p>
+                    </div>
+                    <div class="process-card animate-on-scroll">
+                        <div class="process-num">02</div>
+                        <h3>Measurement</h3>
+                        <p>Precise measurements taken using our detailed sizing guide.</p>
+                    </div>
+                    <div class="process-card animate-on-scroll">
+                        <div class="process-num">03</div>
+                        <h3>Fabric Selection</h3>
+                        <p>Choose from our curated collection of premium cottons, silks, and wools.</p>
+                    </div>
+                    <div class="process-card animate-on-scroll">
+                        <div class="process-num">04</div>
+                        <h3>Fitting & Delivery</h3>
+                        <p>Final fitting and in-house adjustments before you take your garment home.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 5: Testimonials ===== -->
+        <section class="sec-testimonials">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll">What Our Clients Say</h2>
+                <p class="section-subtitle animate-on-scroll">Trusted by thousands of satisfied customers.</p>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"The attention to detail is extraordinary. My wedding suit was absolutely flawless — I've never felt more confident."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James R." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">James R.</div>
+                                <div class="testimonial-role">Groom, Custom Suit</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"StitchArt turned my simple sketch into the most beautiful evening gown. Their craftsmanship is unmatched."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya M." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">Priya M.</div>
+                                <div class="testimonial-role">Client, Evening Gown</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"I needed express alterations for a last-minute event. They delivered perfectly in under 24 hours. Truly amazing!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="David K." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-name">David K.</div>
+                                <div class="testimonial-role">Client, Alterations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 6: Newsletter ===== -->
+        <section class="sec-newsletter">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" style="color: #fff;">Stay in Style</h2>
+                <p class="animate-on-scroll" style="color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto;">Subscribe for exclusive offers, styling tips, and early access to seasonal collections.</p>
+                <form class="newsletter-form animate-on-scroll" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" style="padding: var(--space-16) 0 var(--space-8); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 2fr 1fr 1fr 1fr; margin-bottom: var(--space-12);">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-img-wrapper"><img src="assets/images/logo1.png" alt="StitchArt" class="brand-logo"></div>
+                        <span class="logo-wordmark">StitchArt</span>
+                    </a>
+                    <p style="margin-top: var(--space-4); color: var(--text-secondary); max-width: 300px;">Premium bespoke tailoring and dress stitching for those who value style, precision, and perfect fit.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Studio</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Our Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Style Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Book Appointment</a></li>
+                        <li><a href="about.html">Measurement Guide</a></li>
+                        <li><a href="contact.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i data-lucide="map-pin" style="width:16px; margin-right:8px; vertical-align:middle;"></i>123 Fashion Ave</a></li>
+                        <li><a href="#"><i data-lucide="phone" style="width:16px; margin-right:8px; vertical-align:middle;"></i>(555) 123-4567</a></li>
+                        <li><a href="#"><i data-lucide="instagram" style="width:16px; margin-right:8px; vertical-align:middle;"></i>Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StitchArt Tailoring Studio. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>&middot;</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

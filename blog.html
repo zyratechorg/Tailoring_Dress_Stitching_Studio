@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | StitchArt Tailoring Studio</title>
+    <meta name="description"
+        content="Professional bespoke tailoring and dress stitching services for men and women. Custom designs, alterations, and perfect fit.">
+    <link rel="icon" type="image/png" href="assets/images/logo1.png">
+    <!-- Fonts -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Specific redesign styles for new layout */
+        .hero-new {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.6)), url('assets/images/hero_bg.png') center/cover;
+            color: var(--color-white);
+            text-align: center;
+            padding-top: var(--nav-height);
+        }
+        .hero-new-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        .hero-new-subtitle {
+            font-size: var(--text-xl);
+            max-width: 800px;
+            margin: 0 auto var(--space-8);
+            font-family: var(--font-body);
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+        
+        .services-section {
+            padding: var(--space-24) 0;
+            background: var(--bg-primary);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-12) var(--space-8);
+            text-align: center;
+            transition: var(--transition-base);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--color-primary);
+            margin-bottom: var(--space-6);
+        }
+
+        .process-section {
+            padding: var(--space-24) 0;
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: var(--space-12);
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 var(--space-4);
+        }
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            margin: 0 auto var(--space-6);
+            font-family: var(--font-heading);
+        }
+
+        .appointment-section {
+            padding: var(--space-24) 0;
+            background: var(--bg-primary);
+        }
+        .appointment-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-12);
+            box-shadow: var(--shadow-xl);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-6);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+                gap: var(--space-12);
+            }
+            .timeline::before {
+                display: none;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header" style="position: fixed; width: 100%; background: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <div class="logo-img-wrapper"><img src="assets/images/logo1.png" alt="StitchArt" class="brand-logo"></div>
+                <span class="logo-wordmark">StitchArt</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="products.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Book Appointment</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-toggles-desktop">
+                    <button class="icon-btn theme-toggle" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+                <a href="login.html" class="btn btn-primary" id="login-btn">Login</a>
+                <button class="icon-btn hamburger" id="hamburger"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="icon-btn close-mobile-nav" id="close-mobile-nav"><i data-lucide="x"></i></button>
+        <div class="mobile-nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="home-2.html">Home 2</a>
+            <a href="products.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Book Appointment</a>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--border-color);">
+        <div class="mobile-actions" style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div style="display: flex; gap: var(--space-4);">
+                <button class="btn btn-secondary theme-toggle" style="flex: 1; padding: var(--space-3);"><i
+                        data-lucide="sun"></i> Mode</button>
+            </div>
+            <a href="login.html" class="btn btn-primary" style="width: 100%;">Login</a>
+        </div>
+    </div>
+
+    <main>
+
+        <section class="section" style="padding-top: var(--space-32);">
+            <div class="container text-center">
+                <h1 class="section-title">Measurement Guide & News</h1>
+                <p class="section-subtitle">Insights from our master tailors.</p>
+                <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+                    <h3 style="margin-top: var(--space-8);">How to Take Your Measurements</h3>
+                    <p style="color: var(--text-secondary); margin-top: var(--space-4);">While we recommend an in-house fitting, you can use our digital measurement profile guide to submit your sizes remotely.</p>
+                </div>
+            </div>
+        </section>
+    
+</main>
+
+    <!-- Footer -->
+    <footer class="footer" style="padding: var(--space-16) 0 var(--space-8); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="footer-grid" style="grid-template-columns: 2fr 1fr 1fr 1fr; margin-bottom: var(--space-12);">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-img-wrapper"><img src="assets/images/logo1.png" alt="StitchArt" class="brand-logo"></div>
+                        <span class="logo-wordmark">StitchArt</span>
+                    </a>
+                    <p style="margin-top: var(--space-4); color: var(--text-secondary); max-width: 300px;">
+                        Premium bespoke tailoring and dress stitching for those who value style, precision, and perfect fit.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4>Studio</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Our Services</a></li>
+                        <li><a href="about.html">The Process</a></li>
+                        <li><a href="blog.html">Fabrics & Fit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Book Appointment</a></li>
+                        <li><a href="about.html">Measurement Guide</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i data-lucide="map-pin" style="width: 16px; margin-right: 8px; vertical-align: middle;"></i> 123 Fashion Ave</a></li>
+                        <li><a href="#"><i data-lucide="phone" style="width: 16px; margin-right: 8px; vertical-align: middle;"></i> (555) 123-4567</a></li>
+                        <li><a href="#"><i data-lucide="instagram" style="width: 16px; margin-right: 8px; vertical-align: middle;"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StitchArt Tailoring Studio. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>&middot;</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
