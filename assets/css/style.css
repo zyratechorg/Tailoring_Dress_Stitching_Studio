@@ -364,6 +364,40 @@ textarea {
   max-width: 30ch;
 }
 
+.footer-socials {
+  margin-top: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.social-icon i,
+.social-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.social-icon:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  background: var(--bg-card);
+}
+
+
 .footer-column h4 {
   margin-bottom: var(--space-6);
   font-size: var(--text-lg);
@@ -485,6 +519,32 @@ textarea {
   font-size: var(--text-2xl);
   font-weight: 600;
   font-family: var(--font-heading);
+  color: var(--text-secondary);
+  position: relative;
+  transition: color var(--transition-fast) ease;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.mobile-nav-links a:hover,
+.mobile-nav-links a.active {
+  color: var(--color-primary);
+}
+
+.mobile-nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-base);
+}
+
+.mobile-nav-links a:hover::after,
+.mobile-nav-links a.active::after {
+  width: 100%;
 }
 
 .close-mobile-nav {
@@ -1134,25 +1194,14 @@ textarea {
   .grid-cols-3 {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-8) var(--space-12);
+  }
 }
 
 @media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr !important;
-    gap: var(--space-8);
-  }
-
-  .footer-brand {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .footer-brand p {
-    max-width: 100%;
-  }
-
   .section {
     padding: var(--space-12) 0;
   }
@@ -1170,6 +1219,18 @@ textarea {
   .footer-grid {
     grid-template-columns: 1fr !important;
     text-align: center;
+  }
+
+  .footer-brand {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .footer-brand p {
+    max-width: 100%;
   }
 
   .footer-column h4::after {

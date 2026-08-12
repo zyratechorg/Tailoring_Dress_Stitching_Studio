@@ -153,20 +153,22 @@
             border-radius: var(--radius-md);
             font-weight: 600;
             margin-bottom: var(--space-4);
-            border: 2px solid transparent;
+            border: 2px solid var(--border-color);
             cursor: pointer;
-            transition: var(--transition-base);
+            transition: all var(--transition-fast) ease;
             font-size: var(--text-sm);
         }
 
         .social-google {
             background-color: var(--bg-card);
             color: var(--text-primary);
-            border-color: var(--border-color);
         }
 
         .social-google:hover {
-            background-color: var(--bg-secondary);
+            background-color: var(--color-off-white);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
 
         .social-google i {
@@ -176,24 +178,39 @@
         .social-apple {
             background-color: var(--bg-card);
             color: var(--text-primary);
-            border-color: var(--border-color);
         }
 
         .social-apple:hover {
-            background-color: var(--bg-secondary);
+            background-color: var(--color-off-white);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
 
         .social-apple i {
             color: var(--text-primary);
         }
 
+        [data-theme="dark"] .social-google:hover,
+        [data-theme="dark"] .social-apple:hover {
+            background-color: #242424;
+        }
+
         .social-email {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
+            border: 2px solid var(--border-color);
         }
 
         .social-email:hover {
-            background-color: var(--border-color);
+            background-color: var(--color-off-white);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        [data-theme="dark"] .social-email:hover {
+            background-color: #242424;
         }
     </style>
 </head>

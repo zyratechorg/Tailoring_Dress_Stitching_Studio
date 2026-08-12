@@ -52,12 +52,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedDir = localStorage.getItem('dir') || 'ltr';
     html.setAttribute('dir', savedDir);
 
+    const updateRtlToggleText = (dir) => {
+        rtlToggles.forEach(toggle => {
+            const isRtl = dir === 'rtl';
+            const label = isRtl ? 'LTR' : 'RTL';
+            const icon = toggle.querySelector('svg, i');
+            if (icon) {
+                toggle.innerHTML = '';
+                toggle.appendChild(icon);
+                toggle.appendChild(document.createTextNode(' ' + label));
+            } else {
+                toggle.textContent = label;
+            }
+            if (toggle.hasAttribute('title')) {
+                toggle.setAttribute('title', isRtl ? 'Toggle LTR' : 'Toggle RTL');
+            }
+        });
+    };
+
+    updateRtlToggleText(savedDir);
+
     rtlToggles.forEach(toggle => {
         toggle.addEventListener('click', () => {
             const current = html.getAttribute('dir');
             const next = current === 'rtl' ? 'ltr' : 'rtl';
             html.setAttribute('dir', next);
             localStorage.setItem('dir', next);
+            updateRtlToggleText(next);
         });
     });
 
